@@ -1,1 +1,61 @@
-<!doctype html><html lang=zh-CN><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=referrer content="no-referrer"><title>厦门香格里拉酒店 | 千米之内</title><style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:-apple-system,BlinkMacSystemFont,pingfang sc,microsoft yahei,sans-serif;background:#f6f7f9;color:#222;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}.box{background:#fff;border-radius:16px;padding:32px 24px;max-width:420px;width:100%;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,8%)}.logo{font-size:22px;font-weight:800;color:#e8542f;margin-bottom:16px}h1{font-size:19px;margin-bottom:10px}.hint{color:#666;font-size:15px;margin-bottom:18px}#qrcode{display:flex;justify-content:center;margin:0 auto 16px}.url{font-size:12px;color:#999;word-break:break-all;margin-bottom:16px}.btn{display:inline-block;background:#e8542f;color:#fff;font-weight:700;padding:12px 30px;border-radius:999px;border:0;font-size:16px;cursor:pointer;text-decoration:none}.tip{margin-top:14px;font-size:13px;color:#999}</style></head><body><div class=box id=wechat-box style=display:none><p class=hint>正在打开预订页…</p></div><div class=box id=normal-box style=display:none><div class=logo>千米之内</div><h1>厦门香格里拉酒店</h1><p class=hint>这个优惠链接需要在<strong>微信</strong>里打开。<br>用微信扫下面的二维码，或复制链接到微信打开。</p><div id=qrcode></div><div class=url id=page-url></div><button class=btn id=copy-btn>复制链接</button><p class=tip id=copy-tip></p><p class=tip>价格与库存以预订页为准，链接为推广链接。</p></div><script src=/js/qrcode.min.js></script><script>(function(){var e,t="https://m.xialv.com/xianlu/153471?a=union/b8v537pf",n=/MicroMessenger/i.test(navigator.userAgent||"");if(n){document.getElementById("wechat-box").style.display="block",window.location.replace(t);return}document.getElementById("normal-box").style.display="block",e=window.location.href,document.getElementById("page-url").textContent=e,new QRCode(document.getElementById("qrcode"),{text:e,width:200,height:200,correctLevel:QRCode.CorrectLevel.M}),document.getElementById("copy-btn").addEventListener("click",function(){var t=function(){document.getElementById("copy-tip").textContent="已复制，去微信粘贴打开吧。"};navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(e).then(t,function(){n()}):n();function n(){var n=document.createElement("textarea");n.value=e,document.body.appendChild(n),n.select();try{document.execCommand("copy"),t()}catch{}document.body.removeChild(n)}})})()</script></body></html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>厦门香格里拉酒店 | 千米之内</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#f6f7f9;color:#222;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.box{background:#fff;border-radius:16px;padding:32px 24px;max-width:420px;width:100%;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.logo{font-size:22px;font-weight:800;color:#e8542f;margin-bottom:16px}
+h1{font-size:19px;margin-bottom:10px}
+.hint{color:#666;font-size:15px;margin-bottom:18px}
+#qrcode{display:flex;justify-content:center;margin:0 auto 16px}
+.url{font-size:12px;color:#999;word-break:break-all;margin-bottom:16px}
+.btn{display:inline-block;background:#e8542f;color:#fff;font-weight:700;padding:12px 30px;border-radius:999px;border:0;font-size:16px;cursor:pointer;text-decoration:none}
+.tip{margin-top:14px;font-size:13px;color:#999}
+</style>
+</head>
+<body>
+<div class="box" id="wechat-box" style="display:none"><p class="hint">正在打开预订页…</p></div>
+<div class="box" id="normal-box" style="display:none">
+  <div class="logo">千米之内</div>
+  <h1>厦门香格里拉酒店</h1>
+  <p class="hint">这个优惠链接需要在<strong>微信</strong>里打开。<br>用微信扫下面的二维码，或复制链接到微信打开。</p>
+  <div id="qrcode"></div>
+  <div class="url" id="page-url"></div>
+  <button class="btn" id="copy-btn">复制链接</button>
+  <p class="tip" id="copy-tip"></p>
+  <p class="tip">价格与库存以预订页为准，链接为推广链接。</p>
+</div>
+<script src="/js/qrcode.min.js"></script>
+<script>
+(function(){
+  var target="https://m.xialv.com/xianlu/153471?a=union/b8v537pf";
+  var inWeChat=/MicroMessenger/i.test(navigator.userAgent||"");
+  if(inWeChat){
+    document.getElementById("wechat-box").style.display="block";
+    window.location.replace(target);
+    return;
+  }
+  document.getElementById("normal-box").style.display="block";
+  var url=window.location.href;
+  document.getElementById("page-url").textContent=url;
+  new QRCode(document.getElementById("qrcode"),{text:url,width:200,height:200,correctLevel:QRCode.CorrectLevel.M});
+  document.getElementById("copy-btn").addEventListener("click",function(){
+    var done=function(){document.getElementById("copy-tip").textContent="已复制，去微信粘贴打开吧。";};
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done,function(){fallback();});
+    }else{fallback();}
+    function fallback(){
+      var ta=document.createElement("textarea");ta.value=url;document.body.appendChild(ta);ta.select();
+      try{document.execCommand("copy");done();}catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
+</body>
+</html>
