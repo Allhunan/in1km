@@ -19,6 +19,7 @@
   </a>
 {{- end }}
 </div>
+{{ partial "ctrip.html" (dict "city" .Params.city "slug" .Params.city_slug) }}
 <p class="note" style="margin-top:16px"><a href="/">← 回首页选其他城市</a></p>
 <script>
 document.getElementById("cat-chips").addEventListener("click",function(e){

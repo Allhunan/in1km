@@ -24,5 +24,8 @@
 </table>
 <a class="bigbtn" href="/go/{{ $p.id }}/">立即抢购 →</a>
 <p class="note">点击后在微信内打开预订页；价格与库存以预订页为准。</p>
+{{- if or (eq $p.category "酒店套餐") (eq $p.category "自助餐") }}
+{{ partial "ctrip.html" (dict "city" $p.city "slug" $p.city_slug) }}
+{{- end }}
 <p class="note" style="margin-top:14px"><a href="/city/{{ $p.city_slug }}/">← 更多{{ $p.city }}优惠</a></p>
 {{ end }}

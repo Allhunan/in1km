@@ -1,0 +1,10 @@
+{{- /* 携程联盟并行入口：dict "city" 城市名 "slug" 城市slug */ -}}
+{{- if .slug -}}
+{{- $ids := dict "guangzhou" 32 "shenzhen" 30 "xiamen" 25 "foshan" 251 "dongguan" 223 "huizhou" 299 "jiangmen" 316 -}}
+{{- $target := "https://hotels.ctrip.com/" -}}
+{{- with index $ids .slug -}}
+{{- $target = printf "https://hotels.ctrip.com/hotels/list?cityId=%d&provinceId=0&districtId=0&countryId=1&flexType=1" . -}}
+{{- end -}}
+{{- $link := printf "https://u.ctrip.com/union/CtripRedirect.aspx?TypeID=2&AllianceID=1112089&SID=2588540&OUID=&jumpUrl=%s" ($target | urlquery) -}}
+<a href="{{ $link | safeURL }}" rel="nofollow sponsored" target="_blank" style="display:block;text-align:center;border:1px solid #d8d8d8;border-radius:999px;padding:11px;font-size:15px;color:#555;background:#fff;margin:14px 0">🏨 携程订{{ .city }}酒店 →</a>
+{{- end -}}
