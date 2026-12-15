@@ -1,6 +1,6 @@
-baseURL = "https://in1km.com/"
+baseURL = "https://www.in1km.com/"
 locale = "zh-CN"
 title = "千米之内 · 本地优惠"
-disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
+disableKinds = ["taxonomy", "term", "RSS"]
 [markup.goldmark.renderer]
   unsafe = true

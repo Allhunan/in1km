@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>{{ .Title }} | 千米之内 in1km.com</title>
-<meta name="description" content="千米之内有什么值得吃、玩、住的优惠：厦门与大湾区自助餐、亲子乐园、酒店套餐团购，按距离找附近优惠。">
+<meta name="description" content="{{ .Description | default "千米之内有什么值得吃、玩、住的优惠：厦门与大湾区自助餐、亲子乐园、酒店套餐团购，按距离找附近优惠。" }}">
+<link rel="canonical" href="{{ .Permalink }}">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/favicon-512.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">

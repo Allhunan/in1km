@@ -147,11 +147,12 @@ def main():
     # Hugo 支持 JSON front matter（--- 包裹 JSON 对象）
     for p in products:
         with open(os.path.join(ROOT, "content", "p", p["id"] + ".md"), "w") as f:
-            f.write(fm({"title": p["poi"] or p["title"][:30], "layout": "product",
-                        "product": p}))
+            f.write(fm({"title": f"{p['poi']} {p['category']}团购优惠 ¥{p['price']}起" if p["poi"] else p["title"][:30],
+                        "description": f"{p['city']}{p['poi']}{p['category']}团购：{p['title'][:60]} ¥{p['price']}起，千米之内按距离找附近优惠。",
+                        "layout": "product", "product": p}))
         with open(os.path.join(ROOT, "content", "go", p["id"] + ".md"), "w") as f:
             f.write(fm({"title": p["poi"] or p["title"][:30], "layout": "go",
-                        "target_url": f"https://m.xialv.com/xianlu/{p['id']}?{AFF}"}))
+                        "target_url": f"https://m.xialv.com/xianlu/{p['id']}?{AFF}", "sitemap": {"disable": True}}))
     by_city = {}
     for p in products:
         by_city.setdefault(p["city"], []).append(p)
@@ -159,7 +160,9 @@ def main():
         if city not in by_city:
             continue
         with open(os.path.join(ROOT, "content", "city", slug + ".md"), "w") as f:
-            f.write(fm({"title": f"{city}本地优惠", "layout": "city",
+            f.write(fm({"title": f"{city}自助餐·亲子乐园·酒店套餐团购优惠",
+                        "description": f"{city}本地吃喝玩乐团购优惠：自助餐、亲子乐园、酒店套餐共{len(by_city[city])}个，按距离找你附近的优惠，千米之内 in1km.com。",
+                        "layout": "city",
                         "city": city, "city_slug": slug,
                         "count": len(by_city[city])}))
 
