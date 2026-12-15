@@ -4,6 +4,6 @@
  "layout": "city",
  "city": "佛山",
  "city_slug": "foshan",
- "count": 5
+ "count": 6
 }
 ---

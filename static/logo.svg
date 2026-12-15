@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 96">
+  <rect width="96" height="96" rx="22" fill="#e8542f"/>
+  <path d="M48 14a24 24 0 0 1 24 24c0 17-24 40-24 40S24 55 24 38a24 24 0 0 1 24-24z" fill="#fff"/>
+  <circle cx="48" cy="38" r="11" fill="#e8542f"/>
+  <text x="48" y="46" font-family="Arial,sans-serif" font-size="20" font-weight="800" fill="#fff" text-anchor="middle">1</text>
+  <text x="112" y="52" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="42" font-weight="800" fill="#222">一公里</text>
+  <text x="114" y="80" font-family="Arial,sans-serif" font-size="19" letter-spacing="2" fill="#e8542f">IN1KM.COM</text>
+</svg>

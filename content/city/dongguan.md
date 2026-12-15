@@ -4,6 +4,6 @@
  "layout": "city",
  "city": "东莞",
  "city_slug": "dongguan",
- "count": 4
+ "count": 6
 }
 ---
