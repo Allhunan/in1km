@@ -1,0 +1,85 @@
+{{ define "main" }}
+<button class="bigbtn" id="nearby-btn">📍 找我附近的优惠</button>
+<p class="note" id="nearby-note">点一下，按距离从近到远排你身边的团购</p>
+<div class="grid" id="nearby-list" style="margin-top:12px"></div>
+
+<h2 class="sec">选城市</h2>
+<div class="citygrid">
+{{- $products := hugo.Data.products }}
+{{- range $city, $items := dict }}
+{{- end }}
+{{- range (slice "厦门" "广州" "深圳" "东莞" "佛山" "珠海" "中山" "惠州" "江门" "肇庆") }}
+  {{- $items := where $products "city" . }}
+  {{- if $items }}
+  <a class="city" href="/city/{{ (index $items 0).city_slug }}/"><b>{{ . }}</b><span>{{ len $items }} 个优惠</span></a>
+  {{- end }}
+{{- end }}
+</div>
+
+<h2 class="sec">按品类逛</h2>
+<div class="chips" id="cat-chips">
+  <button class="chip on" data-cat="">全部</button>
+  <button class="chip" data-cat="自助餐">🍽 自助餐</button>
+  <button class="chip" data-cat="亲子乐园">🎡 亲子乐园</button>
+  <button class="chip" data-cat="酒店套餐">🏨 酒店套餐</button>
+</div>
+
+<h2 class="sec">今日推荐</h2>
+<div class="grid" id="rec-list">
+{{- range first 24 (sort $products "price") }}
+  <a class="card" data-cat="{{ .category }}" href="/p/{{ .id }}/">
+    {{ with index .pics 0 }}<img src="{{ . }}" alt="" loading="lazy" referrerpolicy="no-referrer">{{ end }}
+    <div class="bd">
+      <div class="poi">{{ .poi }}</div>
+      <div class="ttl">{{ .title }}</div>
+      <span class="tag">{{ .city }}</span><span class="tag">{{ .category }}</span>
+      <div><span class="price"><small>¥</small>{{ .price }}</span>{{ with .was }}<span class="was">原价 ¥{{ . }}</span>{{ end }}</div>
+    </div>
+  </a>
+{{- end }}
+</div>
+
+<script>
+var PRODUCTS = {{ hugo.Data.products | jsonify | safeJS }};
+function haversine(lat1,lng1,lat2,lng2){
+  var R=6371, dLat=(lat2-lat1)*Math.PI/180, dLng=(lng2-lng1)*Math.PI/180;
+  var a=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLng/2)*Math.sin(dLng/2);
+  return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+}
+function fmtDist(km){ return km<1 ? Math.round(km*1000)+" 米" : km.toFixed(1)+" 公里"; }
+function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+document.getElementById("nearby-btn").addEventListener("click",function(){
+  var note=document.getElementById("nearby-note"), list=document.getElementById("nearby-list");
+  if(!navigator.geolocation){ note.textContent="这个浏览器不支持定位，请在下面选城市。"; return; }
+  note.textContent="定位中…";
+  navigator.geolocation.getCurrentPosition(function(pos){
+    var lat=pos.coords.latitude, lng=pos.coords.longitude;
+    var near=PRODUCTS.filter(function(p){return p.lat&&p.lng;})
+      .map(function(p){p._d=haversine(lat,lng,p.lat,p.lng);return p;})
+      .sort(function(a,b){return a._d-b._d;}).slice(0,20);
+    note.textContent="离你最近的 "+near.length+" 个优惠（按距离排序）";
+    list.innerHTML=near.map(function(p){
+      return '<a class="card" href="/p/'+p.id+'/">'+
+        (p.pics&&p.pics[0]?'<img src="'+esc(p.pics[0])+'" alt="" loading="lazy" referrerpolicy="no-referrer">':"")+
+        '<div class="bd"><div class="poi">'+esc(p.poi)+'</div>'+
+        '<div class="dist">📍 距你 '+fmtDist(p._d)+'</div>'+
+        '<div class="ttl">'+esc(p.title)+'</div>'+
+        '<span class="tag">'+esc(p.city)+'</span><span class="tag">'+esc(p.category)+'</span>'+
+        '<div><span class="price"><small>¥</small>'+p.price+'</span>'+
+        (p.was?'<span class="was">原价 ¥'+p.was+'</span>':"")+'</div></div></a>';
+    }).join("");
+    list.scrollIntoView({behavior:"smooth"});
+  },function(){
+    note.textContent="定位没成功（可能未授权），请在下面选城市逛。";
+  },{timeout:10000});
+});
+document.getElementById("cat-chips").addEventListener("click",function(e){
+  if(e.target.tagName!=="BUTTON")return;
+  var cat=e.target.getAttribute("data-cat");
+  this.querySelectorAll(".chip").forEach(function(c){c.classList.toggle("on",c===e.target);});
+  document.querySelectorAll("#rec-list .card").forEach(function(card){
+    card.style.display=(!cat||card.getAttribute("data-cat")===cat)?"":"none";
+  });
+});
+</script>
+{{ end }}
