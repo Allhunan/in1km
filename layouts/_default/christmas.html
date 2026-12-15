@@ -1,0 +1,31 @@
+{{ define "main" }}
+<div style="background:linear-gradient(135deg,#b91c1c,#7f1d1d);color:#fff;border-radius:14px;padding:20px 16px;margin-bottom:6px">
+  <div style="font-size:22px;font-weight:800">🎄 平安夜 · 圣诞优惠精选</div>
+  <p style="font-size:14px;opacity:.92;margin-top:6px">2026 年 12 月 24 日平安夜、12 月 25 日圣诞节，厦门 / 广州 / 深圳自助餐与酒店套餐。以下每款都逐条核过使用条款：平安夜限定款当晚可用，其余为条款未见屏蔽这两天的款（预订时请再确认）。</p>
+</div>
+{{- $products := hugo.Data.products }}
+{{- range slice "厦门" "广州" "深圳" }}
+  {{- $city := . }}
+  <h2 class="sec">{{ $city }}平安夜圣诞优惠</h2>
+  <div class="grid">
+  {{- range $.Params.items }}
+    {{- $note := .note }}
+    {{- range where $products "id" .id }}
+      {{- if eq .city $city }}
+  <a class="card" href="/p/{{ .id }}/">
+    {{ $poi := .poi }}{{ with index .pics 0 }}<img src="{{ . }}" alt="{{ $poi }}" loading="lazy" referrerpolicy="no-referrer">{{ end }}
+    <div class="bd">
+      <div class="poi">{{ .poi }}</div>
+      <div class="ttl">{{ .title }}</div>
+      <span class="tag">{{ .category }}</span>
+      <div><span class="price"><small>¥</small>{{ .price }}</span>{{ with .was }}<span class="was">原价 ¥{{ . }}</span>{{ end }}</div>
+      <div style="font-size:12px;color:#b91c1c;margin-top:4px">{{ $note }}</div>
+    </div>
+  </a>
+      {{- end }}
+    {{- end }}
+  {{- end }}
+  </div>
+{{- end }}
+<p class="note" style="margin-top:18px">价格、库存与平安夜/圣诞可用情况以预订页实时条款为准，热门场次建议提前预约。更多优惠按城市逛：<a href="/city/xiamen/" style="color:#e8542f">厦门</a> · <a href="/city/guangzhou/" style="color:#e8542f">广州</a> · <a href="/city/shenzhen/" style="color:#e8542f">深圳</a></p>
+{{ end }}
