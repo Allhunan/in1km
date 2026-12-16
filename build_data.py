@@ -15,7 +15,7 @@ OLD_DIR = os.path.join(ROOT, "pipeline", "old")
 CITIES = {  # 城市 -> slug（厦门 + 大湾区）
     "厦门": "xiamen", "广州": "guangzhou", "深圳": "shenzhen", "东莞": "dongguan",
     "佛山": "foshan", "珠海": "zhuhai", "中山": "zhongshan", "惠州": "huizhou",
-    "江门": "jiangmen", "肇庆": "zhaoqing",
+    "江门": "jiangmen", "肇庆": "zhaoqing", "清远": "qingyuan",
 }
 AFF = "a=union/b8v537pf"
 
@@ -103,10 +103,21 @@ def main():
         pkgs = [p for p in pkgs if p["name"] and p["price"] is not None]
         if not pkgs:
             dropped.append({"id": pid, "reason": "无可售套餐"}); continue
+        # 过期下架：全部套餐有效期都有截止日且都早于今天（Asia/Shanghai）
+        today = time.strftime("%Y-%m-%d", time.gmtime(time.time() + 8 * 3600))
+        ends = []
+        for p in pkgs:
+            ds = re.findall(r"20\d{2}-\d{2}-\d{2}", p["validity"])
+            ends.append(max(ds) if ds else None)
+        if ends and all(e and e < today for e in ends):
+            dropped.append({"id": pid, "reason": f"已过期(截止{max(ends)})"}); continue
         store = r.get("item_store") or {}
         addr = strip_phones(store.get("address") or "")
         m = re.search(r"省(.+?)市", addr)
-        city = m.group(1) if m and m.group(1) in CITIES else c["city"]
+        if m and m.group(1) not in CITIES:
+            # 地址城市不在厦门+大湾区范围（全国闪购混入），下架
+            dropped.append({"id": pid, "reason": f"城市不在范围:{m.group(1)}"}); continue
+        city = m.group(1) if m else c["city"]
         if city not in CITIES:
             dropped.append({"id": pid, "reason": f"城市不在范围:{city}"}); continue
         lat, lng = num(store.get("lat")), num(store.get("long"))
