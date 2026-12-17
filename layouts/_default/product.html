@@ -1,6 +1,7 @@
 {{ define "main" }}
 {{ $p0 := .Params.product }}
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":{{ $p0.poi | jsonify }},"description":{{ $p0.title | jsonify }},"offers":{"@type":"Offer","priceCurrency":"CNY","price":{{ $p0.price }},"availability":"https://schema.org/InStock","url":"https://www.in1km.com/p/{{ $p0.id }}/"}}</script>
+{{ $ld := dict "@context" "https://schema.org" "@type" "Product" "name" $p0.poi "description" $p0.title "image" $p0.pics "sku" $p0.id "category" $p0.category "offers" (dict "@type" "Offer" "priceCurrency" "CNY" "price" $p0.price "availability" "https://schema.org/InStock" "url" (printf "https://www.in1km.com/p/%s/" $p0.id)) }}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
 {{ $p := .Params.product }}
 <h2 class="sec">{{ $p.poi }}</h2>
 <p style="font-size:14px;color:#555;margin:0 2px 10px">{{ $p.title }}</p>
