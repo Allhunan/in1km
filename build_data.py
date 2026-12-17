@@ -81,6 +81,12 @@ def load_capture(pid):
 
 def main():
     cand = json.load(open(os.path.join(ROOT, "pipeline", "candidates.json")))
+    # 跨平台真实评价（2026-12-17 试点）：pipeline/reviews.json，键 "城市|POI"，
+    # 只含名称+地址双核对的同一酒店评分/条数/短摘录+来源；无则不写字段。
+    try:
+        ext_reviews = json.load(open(os.path.join(ROOT, "pipeline", "reviews.json")))
+    except Exception:
+        ext_reviews = {}
     products, dropped, stale_ids = [], [], []
     for c in cand:
         pid = c["id"]
@@ -141,6 +147,8 @@ def main():
             "pics": pics[:8], "packages": pkgs,
             "validity": next((p["validity"] for p in pkgs if p["validity"]), ""),
             "comments": comments, "stale": stale, "capture_date": cap_date,
+            **({"ext_reviews": ext_reviews[f"{city}|{poi}"]}
+               if f"{city}|{poi}" in ext_reviews else {}),
         })
 
     products.sort(key=lambda p: (p["city"], p["price"]))

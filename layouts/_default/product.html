@@ -1,6 +1,10 @@
 {{ define "main" }}
 {{ $p0 := .Params.product }}
 {{ $ld := dict "@context" "https://schema.org" "@type" "Product" "name" $p0.poi "description" $p0.title "image" $p0.pics "sku" $p0.id "category" $p0.category "offers" (dict "@type" "Offer" "priceCurrency" "CNY" "price" $p0.price "availability" "https://schema.org/InStock" "url" (printf "https://www.in1km.com/p/%s/" $p0.id)) }}
+{{- /* aggregateRating 只给酒店套餐：携程住客评分对应住宿，不套到自助餐/乐园产品上 */}}
+{{- if and $p0.ext_reviews (eq $p0.category "酒店套餐") }}
+{{- $ld = merge $ld (dict "aggregateRating" (dict "@type" "AggregateRating" "ratingValue" $p0.ext_reviews.rating "bestRating" 5 "reviewCount" $p0.ext_reviews.review_count)) }}
+{{- end }}
 <script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
 {{ $p := .Params.product }}
 <h2 class="sec">{{ $p.poi }}</h2>
@@ -23,6 +27,16 @@
       <td><span class="price"><small>¥</small>{{ .price }}</span>{{ with .was }}<br><span class="was">原价 ¥{{ . }}</span>{{ end }}</td></tr>
 {{- end }}
 </table>
+{{- with $p.ext_reviews }}
+<h2 class="sec">客人怎么说</h2>
+<div class="meta">
+  <div><strong>{{ .source }}住客评分 {{ .rating }} 分</strong>{{ with .rating_label }}（{{ . }}）{{ end }} · 共 {{ .review_count }} 条点评 <small style="color:#888">{{ .fetched_at }} 抓取</small></div>
+  {{- range .reviews }}
+  <div style="margin-top:8px">「{{ .excerpt }}」<br><small style="color:#888">— {{ .author }}，{{ .date }}，节选自携程住客点评</small></div>
+  {{- end }}
+  <div style="margin-top:8px"><small><a href="{{ .url }}" rel="nofollow noopener" target="_blank">在携程查看全部点评 →</a></small></div>
+</div>
+{{- end }}
 <a class="bigbtn" href="/go/{{ $p.id }}/">立即抢购 →</a>
 <p class="note">点击后在微信内打开预订页；价格与库存以预订页为准。</p>
 {{- if or (eq $p.category "酒店套餐") (eq $p.category "自助餐") }}
