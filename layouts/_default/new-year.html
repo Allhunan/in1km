@@ -1,10 +1,10 @@
 {{ define "main" }}
 <div style="background:linear-gradient(135deg,#b45309,#7c2d12);color:#fff;border-radius:14px;padding:20px 16px;margin-bottom:6px">
   <div style="font-size:22px;font-weight:800">🎉 元旦跨年优惠精选</div>
-  <p style="font-size:14px;opacity:.92;margin-top:6px">2026 年 12 月 31 日至 2027 年 1 月 3 日元旦假期，厦门 / 广州 / 深圳 / 佛山 / 东莞 / 惠州 / 江门自助餐、酒店套餐与亲子乐园。以下每款都逐条核过使用条款：元旦屏蔽的已剔除，0 补差与补差金额都标在卡片上（预订时请再确认）。</p>
+  <p style="font-size:14px;opacity:.92;margin-top:6px">2026 年 12 月 31 日至 2027 年 1 月 3 日元旦假期，厦门 / 广州 / 深圳 / 佛山 / 东莞 / 惠州 / 江门 / 清远自助餐、酒店套餐与亲子乐园。以下每款都逐条核过使用条款：元旦屏蔽的已剔除，0 补差与补差金额都标在卡片上（预订时请再确认）。</p>
 </div>
 {{- $products := hugo.Data.products }}
-{{- range slice "厦门" "广州" "深圳" "佛山" "东莞" "惠州" "江门" }}
+{{- range slice "厦门" "广州" "深圳" "佛山" "东莞" "惠州" "江门" "清远" }}
   {{- $city := . }}
   {{- $has := false }}
   {{- range $.Params.items }}{{- range where $products "id" .id }}{{- if eq .city $city }}{{ $has = true }}{{ end }}{{ end }}{{ end }}
@@ -31,5 +31,5 @@
   </div>
   {{- end }}
 {{- end }}
-<p class="note" style="margin-top:18px">价格、库存与元旦可用情况以预订页实时条款为准，热门场次建议提前预约。更多优惠按城市逛：<a href="/city/xiamen/" style="color:#e8542f">厦门</a> · <a href="/city/guangzhou/" style="color:#e8542f">广州</a> · <a href="/city/shenzhen/" style="color:#e8542f">深圳</a> · <a href="/city/foshan/" style="color:#e8542f">佛山</a> · <a href="/city/dongguan/" style="color:#e8542f">东莞</a> · <a href="/city/huizhou/" style="color:#e8542f">惠州</a> · <a href="/city/jiangmen/" style="color:#e8542f">江门</a></p>
+<p class="note" style="margin-top:18px">价格、库存与元旦可用情况以预订页实时条款为准，热门场次建议提前预约。更多优惠按城市逛：<a href="/city/xiamen/" style="color:#e8542f">厦门</a> · <a href="/city/guangzhou/" style="color:#e8542f">广州</a> · <a href="/city/shenzhen/" style="color:#e8542f">深圳</a> · <a href="/city/foshan/" style="color:#e8542f">佛山</a> · <a href="/city/dongguan/" style="color:#e8542f">东莞</a> · <a href="/city/huizhou/" style="color:#e8542f">惠州</a> · <a href="/city/jiangmen/" style="color:#e8542f">江门</a> · <a href="/city/qingyuan/" style="color:#e8542f">清远</a></p>
 {{ end }}
