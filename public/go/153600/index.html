@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>厦门马哥孛罗东方大酒店 | 千米之内</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9PH0K5K4S6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9PH0K5K4S6');</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#f6f7f9;color:#222;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
@@ -35,9 +37,11 @@ h1{font-size:19px;margin-bottom:10px}
 (function(){
   var target="https://m.xialv.com/xianlu/153600?a=union/b8v537pf";
   var inWeChat=/MicroMessenger/i.test(navigator.userAgent||"");
+  var productId=(window.location.pathname.split("/")[2]||"");
+  if(typeof gtag==="function"){gtag("event","go_landing",{product_id:productId,in_wechat:inWeChat?1:0,transport_type:"beacon"});}
   if(inWeChat){
     document.getElementById("wechat-box").style.display="block";
-    window.location.replace(target);
+    setTimeout(function(){window.location.replace(target);},350);
     return;
   }
   document.getElementById("normal-box").style.display="block";
