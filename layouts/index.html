@@ -8,13 +8,25 @@
 <h2 class="sec">选城市</h2>
 <div class="citygrid">
 {{- $products := hugo.Data.products }}
-{{- range $city, $items := dict }}
-{{- end }}
-{{- range (slice "厦门" "广州" "深圳" "东莞" "佛山" "珠海" "中山" "惠州" "江门" "肇庆") }}
+{{- /* 城市入口：常用城市排前，其余有产品的城市自动跟上（2026-12-31：有产品落地就新开城市） */}}
+{{- $preferred := slice "厦门" "广州" "深圳" "东莞" "佛山" "珠海" "中山" "惠州" "江门" "肇庆" "清远" }}
+{{- $seen := slice }}
+{{- range $preferred }}
   {{- $items := where $products "city" . }}
   {{- if $items }}
+  {{- $seen = $seen | append . }}
   <a class="city" href="/city/{{ (index $items 0).city_slug }}/"><b>{{ . }}</b><span>{{ len $items }} 个优惠</span></a>
   {{- end }}
+{{- end }}
+{{- $rest := slice }}
+{{- range $products }}
+  {{- if and (not (in $seen .city)) (not (in $rest .city)) }}
+  {{- $rest = $rest | append .city }}
+  {{- end }}
+{{- end }}
+{{- range $rest }}
+  {{- $items := where $products "city" . }}
+  <a class="city" href="/city/{{ (index $items 0).city_slug }}/"><b>{{ . }}</b><span>{{ len $items }} 个优惠</span></a>
 {{- end }}
 </div>
 
